@@ -1,0 +1,97 @@
+:root {
+  /* Paleta oficial LOS PORTALES RENT (extraída del logotipo) */
+  --color-navy-950: #0B1526;
+  --color-navy-900: #0E2240;
+  --color-navy-800: #16325B;
+  --color-navy-700: #1E4478;
+
+  --color-petrol-700: #164E6B;
+  --color-petrol-600: #1E6082;
+  --color-petrol-500: #29779E;
+  --color-petrol-100: #D7EBF4;
+  --color-petrol-50: #EEF6FA;
+
+  --color-teal: #287D7B;
+  --color-teal-soft: #E8F5F4;
+  --color-teal-border: #BCE0DD;
+
+  --color-gold: #BA9245;
+  --color-gold-dark: #9B7632;
+  --color-gold-light: #D4B26E;
+  --color-gold-soft: #FBF6EA;
+  --color-gold-border: #E8D5AE;
+
+  --color-black: #0B1526;
+  --color-black-soft: #111F36;
+  --color-ink: #132238;
+  --color-slate: #4B5D73;
+  --color-slate-light: #8FA1B5;
+
+  --color-white: #FFFFFF;
+  --color-bg: #F6F8FB;
+  --color-surface: #FFFFFF;
+  --color-border: #DCE4EE;
+  --color-border-dark: #1E3352;
+
+  /* Tokens principales */
+  --color-primary: var(--color-navy-800);
+  --color-primary-hover: var(--color-navy-900);
+  --color-primary-accent: var(--color-petrol-600);
+  --color-primary-soft: var(--color-petrol-50);
+  --color-primary-border: var(--color-petrol-100);
+  --color-text: var(--color-ink);
+  --color-text-muted: var(--color-slate);
+
+  /* Estados semánticos armonizados con la paleta LOS PORTALES RENT */
+  --color-status-disponible: #287D7B;
+  --color-status-disponible-bg: #E8F5F4;
+  --color-status-alquilado: #16325B;
+  --color-status-alquilado-bg: #E2E8F0;
+  --color-status-mantenimiento: #9B7632;
+  --color-status-mantenimiento-bg: #FBF6EA;
+
+  --color-status-en-curso: #1E6082;
+  --color-status-en-curso-bg: #EEF6FA;
+  --color-status-listo: #287D7B;
+  --color-status-listo-bg: #E8F5F4;
+  --color-status-cerrado: #16325B;
+  --color-status-cerrado-bg: #E2E8F0;
+  --color-status-cancelado: #991B1B;
+  --color-status-cancelado-bg: #FEE2E2;
+
+  --color-danger: #B91C1C;
+  --color-danger-hover: #991B1B;
+
+  /* Tipografía */
+  --font-title: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Espaciado */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Dimensiones y radios */
+  --max-width: 1240px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 3px rgba(11, 21, 38, 0.08);
+  --shadow-md: 0 4px 16px rgba(11, 21, 38, 0.10);
+  --shadow-lg: 0 12px 32px rgba(11, 21, 38, 0.16);
+  --shadow-blue: 0 8px 22px rgba(22, 50, 91, 0.24);
+  --shadow-gold: 0 6px 18px rgba(186, 146, 69, 0.28);
+
+  --transition-fast: 0.16s ease;
+  --transition-normal: 0.24s ease;
+}

@@ -1,0 +1,59 @@
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3005';
+
+const getBaseUrl = () => BASE_URL.trim().replace(/\/+$/, '');
+
+const request = async (method, path, body) => {
+  const base = getBaseUrl();
+  if (!base) {
+    const error = new Error('Configura VITE_API_URL en el archivo .env o en las variables de entorno de Vercel.');
+    error.status = 0;
+    error.isNetworkError = true;
+    throw error;
+  }
+
+  const headers = { 'Content-Type': 'application/json' };
+  let res;
+
+  try {
+    res = await fetch(`${base}${path}`, {
+      method,
+      headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined
+    });
+  } catch {
+    const error = new Error('No se pudo conectar con el servidor backend.');
+    error.status = 0;
+    error.isNetworkError = true;
+    throw error;
+  }
+
+  let data = null;
+  const text = await res.text();
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = { message: text };
+    }
+  }
+
+  if (!res.ok) {
+    const error = new Error(data?.message || `Error HTTP ${res.status}`);
+    error.status = res.status;
+    error.data = data;
+    throw error;
+  }
+
+  return data;
+};
+
+const api = {
+  baseUrl: getBaseUrl(),
+  get: (path) => request('GET', path),
+  post: (path, body) => request('POST', path, body),
+  put: (path, body) => request('PUT', path, body),
+  patch: (path, body) => request('PATCH', path, body),
+  delete: (path) => request('DELETE', path)
+};
+
+export default api;
